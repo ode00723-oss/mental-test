@@ -1,0 +1,162 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.4">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="ko"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1">&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1">&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1">&lt;title&gt;심리 진단&lt;/title&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;style&gt;</p>
+<p class="p1">body { font-family:sans-serif; padding:20px; background:#f5f5f5; }</p>
+<p class="p1">.container { max-width:600px; margin:auto; background:#fff; padding:20px; border-radius:10px; }</p>
+<p class="p1">.step { display:none; }</p>
+<p class="p1">.step.active { display:block; }</p>
+<p class="p2"><br></p>
+<p class="p1">input, select {</p>
+<p class="p1"><span class="Apple-converted-space"> </span>width:100%; padding:12px;</p>
+<p class="p1"><span class="Apple-converted-space"> </span>margin-bottom:10px;</p>
+<p class="p1"><span class="Apple-converted-space"> </span>font-size:16px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.btn {</p>
+<p class="p1"><span class="Apple-converted-space"> </span>width:100%; padding:15px;</p>
+<p class="p1"><span class="Apple-converted-space"> </span>background:#3730a3; color:#fff;</p>
+<p class="p1"><span class="Apple-converted-space"> </span>border:none; border-radius:10px;</p>
+<p class="p1"><span class="Apple-converted-space"> </span>font-size:16px;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.q-box { margin:20px 0; }</p>
+<p class="p1">.q-ops { display:flex; justify-content:space-between; }</p>
+<p class="p1">.q-ops input { display:none; }</p>
+<p class="p2"><br></p>
+<p class="p1">.q-ops label {</p>
+<p class="p1"><span class="Apple-converted-space"> </span>width:40px; height:40px;</p>
+<p class="p1"><span class="Apple-converted-space"> </span>border:1px solid #ccc;</p>
+<p class="p1"><span class="Apple-converted-space"> </span>border-radius:50%;</p>
+<p class="p1"><span class="Apple-converted-space"> </span>display:flex; align-items:center; justify-content:center;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">.q-ops input:checked + label {</p>
+<p class="p1"><span class="Apple-converted-space"> </span>background:#3730a3;</p>
+<p class="p1"><span class="Apple-converted-space"> </span>color:#fff;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">textarea {</p>
+<p class="p1"><span class="Apple-converted-space"> </span>width:100%;</p>
+<p class="p1"><span class="Apple-converted-space"> </span>height:150px;</p>
+<p class="p1"><span class="Apple-converted-space"> </span>font-size:16px;</p>
+<p class="p1">}</p>
+<p class="p1">&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;body&gt;</p>
+<p class="p1">&lt;div class="container"&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div id="step1" class="step active"&gt;</p>
+<p class="p1">&lt;h2&gt;심리 검사&lt;/h2&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;button onclick="selectMode(50)"&gt;자아상태 검사 (50문항)&lt;/button&gt;</p>
+<p class="p1">&lt;button onclick="selectMode(40)"&gt;인생태도 검사 (40문항)&lt;/button&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;input id="name" placeholder="이름"&gt;</p>
+<p class="p1">&lt;input id="age" placeholder="나이"&gt;</p>
+<p class="p1">&lt;select id="gender"&gt;</p>
+<p class="p1">&lt;option&gt;남&lt;/option&gt;</p>
+<p class="p1">&lt;option&gt;여&lt;/option&gt;</p>
+<p class="p1">&lt;/select&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;button class="btn" onclick="start()"&gt;시작&lt;/button&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div id="step2" class="step"&gt;</p>
+<p class="p1">&lt;div id="q_list"&gt;&lt;/div&gt;</p>
+<p class="p1">&lt;button class="btn" onclick="finish()"&gt;결과 생성&lt;/button&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;div id="step3" class="step"&gt;</p>
+<p class="p1">&lt;h3&gt;완료&lt;/h3&gt;</p>
+<p class="p1">&lt;textarea id="res" readonly&gt;&lt;/textarea&gt;</p>
+<p class="p1">&lt;button class="btn" onclick="copyCode()"&gt;복사&lt;/button&gt;</p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;script&gt;</p>
+<p class="p1">let mode=0;</p>
+<p class="p2"><br></p>
+<p class="p1">const qs50 = ["나는 계획적이다","나는 감정 표현을 잘한다"]; // ← 여기 원래 50개 넣으면 됨</p>
+<p class="p1">const qs40 = ["나는 긍정적이다","나는 타인을 존중한다"]; // ← 40개 넣으면 됨</p>
+<p class="p2"><br></p>
+<p class="p1">function selectMode(m){ mode=m; }</p>
+<p class="p2"><br></p>
+<p class="p1">function start(){</p>
+<p class="p1"><span class="Apple-converted-space"> </span>if(!mode){ alert("선택해"); return; }</p>
+<p class="p1"><span class="Apple-converted-space"> </span>document.getElementById('step1').classList.remove('active');</p>
+<p class="p1"><span class="Apple-converted-space"> </span>document.getElementById('step2').classList.add('active');</p>
+<p class="p1"><span class="Apple-converted-space"> </span>render();</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function render(){</p>
+<p class="p1"><span class="Apple-converted-space"> </span>let list = mode===50?qs50:qs40;</p>
+<p class="p1"><span class="Apple-converted-space"> </span>let html="";</p>
+<p class="p1"><span class="Apple-converted-space"> </span>list.forEach((q,i)=&gt;{</p>
+<p class="p1"><span class="Apple-converted-space">  </span>html+=`</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="q-box"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>${i+1}. ${q}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;div class="q-ops"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>${[1,2,3,4,5].map(v=&gt;`</p>
+<p class="p1"><span class="Apple-converted-space">   </span>&lt;input type="radio" name="q${i}" value="${v}" id="q${i}_${v}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">   </span>&lt;label for="q${i}_${v}"&gt;${v}&lt;/label&gt;</p>
+<p class="p1"><span class="Apple-converted-space">  </span>`).join("")}</p>
+<p class="p1"><span class="Apple-converted-space">  </span>&lt;/div&gt;&lt;/div&gt;`;</p>
+<p class="p1"><span class="Apple-converted-space"> </span>});</p>
+<p class="p1"><span class="Apple-converted-space"> </span>document.getElementById('q_list').innerHTML=html;</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function encodeData(obj){</p>
+<p class="p1"><span class="Apple-converted-space"> </span>const json = JSON.stringify(obj);</p>
+<p class="p1"><span class="Apple-converted-space"> </span>const utf8 = new TextEncoder().encode(json);</p>
+<p class="p1"><span class="Apple-converted-space"> </span>let bin="";</p>
+<p class="p1"><span class="Apple-converted-space"> </span>utf8.forEach(b=&gt;bin+=String.fromCharCode(b));</p>
+<p class="p1"><span class="Apple-converted-space"> </span>return btoa(bin);</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function finish(){</p>
+<p class="p1"><span class="Apple-converted-space"> </span>let data={</p>
+<p class="p1"><span class="Apple-converted-space">  </span>name:document.getElementById('name').value,</p>
+<p class="p1"><span class="Apple-converted-space">  </span>mode:mode</p>
+<p class="p1"><span class="Apple-converted-space"> </span>};</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space"> </span>let encoded = encodeData(data);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space"> </span>document.getElementById('res').value=encoded;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space"> </span>document.getElementById('step2').classList.remove('active');</p>
+<p class="p1"><span class="Apple-converted-space"> </span>document.getElementById('step3').classList.add('active');</p>
+<p class="p1">}</p>
+<p class="p2"><br></p>
+<p class="p1">function copyCode(){</p>
+<p class="p1"><span class="Apple-converted-space"> </span>let el=document.getElementById('res');</p>
+<p class="p1"><span class="Apple-converted-space"> </span>el.select();</p>
+<p class="p1"><span class="Apple-converted-space"> </span>document.execCommand('copy');</p>
+<p class="p1"><span class="Apple-converted-space"> </span>alert("복사됨");</p>
+<p class="p1">}</p>
+<p class="p1">&lt;/script&gt;</p>
+<p class="p2"><br></p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
